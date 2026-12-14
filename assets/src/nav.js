@@ -88,7 +88,7 @@
     oopsEl.className = 'oops';
     oopsEl.style.display = 'none';
     oopsEl.innerHTML = `
-      <h1><img src="/assets/oops.svg" alt=""> 404</h1>
+      <h1><img src="/assets/icons/oops.svg" alt=""> 404</h1>
       <hr>
       <p>The requested page does not exist, or it has been moved to another address.</p>
       <p class="mut">ERROR::SAD_CHERRY::PAGE_NOT_FOUND</p>

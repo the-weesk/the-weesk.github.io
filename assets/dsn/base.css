@@ -8,7 +8,7 @@
 
 :root {
   --ff-base: "Saira", "Fira Mono";
-  --ff-code: "Cutive Mono";
+  --ff-code: "Fira Mono";
   --ff-icon: "nfso";
   
   --pd-pad: 1rem;
@@ -16,6 +16,7 @@
   --pd-gap: 0.5rem;
   --pd-mini: 0.25rem;
   
+  --fs-great: 72px;
   --fs-base: 16px;
   --fs-wee: 12px;
   
@@ -58,6 +59,16 @@
   --sb-thumb: #ff69b480;
   --sb-thumb-hover: #ff69b4cc;
   --sb-size: 6px;
+
+  --hc-comment: #6f9494;
+  --hc-keyw: #ff69b4;
+  --hc-type: #ff69b4;
+  --hc-num: #bfe07b;
+  --hc-str: #fff064;
+  --hc-bool: #ffb74b;
+  --hc-const: #6cb8ff;
+  --hc-func: #d68fff;
+  --hc-op: #ff69b4;
   
   --sl-text: #000000;
   --sl-back: #afeeee;
@@ -195,6 +206,7 @@ h6 {
   text-transform: uppercase;
 }
 p { color: var(--fg-base); }
+p.mut { color: var(--fg-weak); }
 p.tab { text-indent: var(--pd-base); }
 blockquote {
   margin: 0;
@@ -293,6 +305,178 @@ footer {
   color: var(--fg-accent-hover);
 }
 
+div.code {
+  margin: 0 calc(var(--pd-pad) * 2);
+  padding: 0;
+  background-color: var(--bg-inner);
+  border-radius: var(--rd-half);
+  border: 1px solid var(--bc-notable);
+  overflow: hidden;
+}
+
+/* ---------- CAP ---------- */
+div.code .cap {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--pd-gap);
+  padding: 0.35rem var(--pd-base);
+  border-bottom: 1px solid var(--bc-notable);
+}
+
+div.code.is-folded .cap {
+  border-bottom: none;
+}
+
+div.code .cap .meta,
+div.code .cap .actions {
+  display: flex;
+  align-items: center;
+  gap: var(--pd-gap);
+  min-width: 0;
+}
+
+/* имена файла и языка — вертикально */
+div.code .cap .meta .names {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  line-height: 1.1;
+}
+
+div.code .cap .meta .file {
+  color: var(--fg-base);
+  font-size: 0.9rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+div.code .cap .meta .lang {
+  color: var(--fg-weak);
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- FOLD ---------- */
+div.code .cap .fold {
+  cursor: pointer;
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5em;
+  height: 1.5em;
+  color: var(--fg-title);
+  transition: transform 0.2s ease-in-out;
+  flex-shrink: 0;
+}
+
+div.code.is-folded .cap .fold {
+  transform: rotate(-90deg);
+}
+
+/* ---------- ACTIONS ---------- */
+div.code .cap .actions button,
+div.code .cap .actions a.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  padding: 0.2em 0.65em;
+  font-size: 0.85rem;
+}
+
+/* ---------- CONTENT + плавный fold ---------- */
+div.code .content-wrap {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 0.25s ease;
+  background-color: var(--bg-elem-opcty);
+  border-radius: 0 0 var(--rd-half) var(--rd-half);
+}
+
+div.code.is-folded .content-wrap {
+  grid-template-rows: 0fr;
+}
+
+div.code .content {
+  min-height: 0;
+  overflow: hidden;
+  padding: 0;
+  max-width: 100%;
+  margin: 0;
+  font-family: var(--ff-code), monospace;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  transition: visibility 0s linear 0.25s, opacity 0.2s ease;
+}
+
+div.code.is-folded .content {
+  visibility: hidden;
+  opacity: 0;
+  transition: visibility 0s linear 0.25s, opacity 0.15s ease;
+}
+
+div.code .content code {
+  display: block;
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  min-height: 0;
+}
+
+/* Воздух сверху/снизу теперь даём строкам, а не .content */
+div.code .content .line {
+  display: grid;
+  grid-template-columns: 2.2em 1fr;
+  gap: 0.6em;
+  padding: 0.05rem var(--pd-base);
+  z-index: 32;
+}
+
+div.code .content,
+div.code .content .tx,
+div.code .content code {
+  color: var(--fg-base);
+}
+
+/* Первая и последняя строка — чуть больше воздуха для отступа от рамки */
+div.code .content .line:first-child {
+  padding-top: 0.4rem;
+}
+div.code .content .line:last-child {
+  padding-bottom: 0.4rem;
+}
+
+div.code .content .line .ln {
+  color: var(--fg-weak);
+  text-align: right;
+  padding-right: var(--pd-gap);
+  user-select: none;
+  opacity: 0.5;
+}
+
+div.code.no-line-numbers .content .line {
+  grid-template-columns: 1fr;
+  padding-left: var(--pd-base);
+}
+
+div.code.no-line-numbers .content .line .ln {
+  display: none;
+}
+
+div.code .hl-comment { color: var(--hc-comment); }
+div.code .hl-keyword { color: var(--hc-keyw); }
+div.code .hl-type    { color: var(--hc-type); }
+div.code .hl-string  { color: var(--hc-str); }
+div.code .hl-number  { color: var(--hc-num); }
+div.code .hl-boolean { color: var(--hc-bool); }
+div.code .hl-const   { color: var(--hc-const); }
+div.code .hl-func    { color: var(--hc-func); }
+div.code .hl-op      { color: var(--hc-op); }
+
 a {
   cursor: pointer;
   color: var(--fg-accent);
@@ -327,4 +511,13 @@ button.anim, a.btn.anim { animation: click 0.5s ease-in-out; }
 @media (hover: hover) {
   section.header > nav > ul > li:hover { color: var(--fg-accent-hover); }
   section.header > nav > ul > li > a:hover, a:hover { color: var(--fg-accent-hover); }
+}
+
+.oops { align-items: center; }
+.oops h1 { font-size: var(--fs-great); }
+.oops .mut { font-family: var(--ff-code); font-size: var(--fs-wee); }
+.oops hr { width: 50%; border-color: var(--bc-weak); }
+.oops img {
+  width: 1em;
+  vertical-align: middle;
 }

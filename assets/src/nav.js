@@ -35,7 +35,7 @@
   function hydrateHrefs() {
     document.querySelectorAll('[data-link]').forEach(el => {
       if (el.tagName !== 'A') return;
-      if (el.hasAttribute('href')) return; // не перезаписываем, если задан
+      if (el.hasAttribute('href')) return;
       const parsed = parseDataLink(el.getAttribute('data-link'));
       if (!parsed) return;
 
@@ -56,7 +56,6 @@
   }
 
   // ---------- Синхронизация URL ----------
-  // mode: 'push' | 'replace' | 'none'
   function updateUrl(pageId, target, mode) {
     if (mode === 'none' || !pageId) return;
     const url = new URL(window.location.href);
@@ -74,22 +73,75 @@
     }
   }
 
+  // ---------- 404 (создаётся один раз) ----------
+  let oopsEl = null;
+
+  function getOops() {
+    if (oopsEl && document.body.contains(oopsEl)) return oopsEl;
+
+    // если уже есть в HTML — берём его
+    oopsEl = document.querySelector('section.oops');
+    if (oopsEl) return oopsEl;
+
+    // иначе создаём один раз
+    oopsEl = document.createElement('section');
+    oopsEl.className = 'oops';
+    oopsEl.style.display = 'none';
+    oopsEl.innerHTML = `
+      <h1><img src="/assets/oops.svg" alt=""> 404</h1>
+      <hr>
+      <p>The requested page does not exist, or it has been moved to another address.</p>
+      <p class="mut">ERROR::SAD_CHERRY::PAGE_NOT_FOUND</p>
+    `;
+
+    const footer = document.querySelector('footer');
+    if (footer && footer.parentNode === document.body) {
+      document.body.insertBefore(oopsEl, footer);
+    } else {
+      document.body.appendChild(oopsEl);
+    }
+    return oopsEl;
+  }
+
+  function showOops() {
+    document.querySelectorAll('.page').forEach(page => {
+      page.style.display = 'none';
+    });
+    const oops = getOops();
+    oops.style.display = '';
+    document.title = 'Weesk ▸ 404';
+  }
+
+  function hideOops() {
+    const oops = getOops();
+    oops.style.display = 'none';
+  }
+
   // ---------- Работа со страницами ----------
   function showPage(pageId, target, mode = 'none') {
-    if (!pageId) return false;
+    if (!pageId) {
+      showOops();
+      return false;
+    }
 
     const pageEl = document.getElementById(pageId);
-    if (!pageEl) return false; // нет такой страницы — ничего не делаем
+    if (!pageEl) {
+      // НЕ трогаем URL — просто показываем 404
+      showOops();
+      return false;
+    }
+
+    hideOops();
 
     document.querySelectorAll('.page').forEach(page => {
       page.style.display = (page.id === pageId) ? '' : 'none';
     });
     sessionStorage.setItem(STORAGE_KEY, pageId);
 
-    // URL обновляем ТОЛЬКО если просили
     updateUrl(pageId, target, mode);
 
-    // скролл
+    document.title = `Weesk ▸ ${pageId.charAt(0).toUpperCase() + pageId.slice(1).replace(/\./g, ' ')}`;
+
     if (target) {
       requestAnimationFrame(() => scrollToTarget(pageId, target));
     }
@@ -113,7 +165,6 @@
     if (!parsed) return;
     const { file, pageId, target } = parsed;
 
-    // --- Переход на другой файл ---
     if (file) {
       const url = new URL(file, window.location.href);
       if (pageId) url.searchParams.set('path', pageId);
@@ -122,7 +173,6 @@
       return;
     }
 
-    // --- Переход внутри текущей страницы ---
     if (pageId) {
       showPage(pageId, target, 'push');
     }
@@ -135,29 +185,27 @@
     const urlPath = params.get('path');
     const urlTarget = params.get('target');
 
-    // 1. Если в URL есть path — используем его
     if (urlPath) {
-      showPage(urlPath, urlTarget, 'none'); // URL уже правильный
+      showPage(urlPath, urlTarget, 'none');
       return;
     }
 
-    // 2. Иначе — из sessionStorage
     const saved = sessionStorage.getItem(STORAGE_KEY);
     if (saved) {
-      showPage(saved, null, 'replace'); // добавим path в URL
+      showPage(saved, null, 'replace');
       return;
     }
 
-    // 3. Иначе — DEFAULT_PAGE
     if (DEFAULT_PAGE) {
       showPage(DEFAULT_PAGE, null, 'replace');
       return;
     }
 
-    // 4. Иначе — первая .page в документе (чтобы URL хоть чем-то заполнился)
     const first = document.querySelector('.page');
     if (first && first.id) {
       showPage(first.id, null, 'replace');
+    } else {
+      showOops();
     }
   }
 
@@ -169,12 +217,14 @@
     navigate(link.getAttribute('data-link'));
   });
 
-  window.addEventListener('popstate', (e) => {
+  window.addEventListener('popstate', () => {
     const params = new URLSearchParams(window.location.search);
     const pageId = params.get('path');
     const target = params.get('target');
     if (pageId) {
       showPage(pageId, target, 'none');
+    } else {
+      showOops();
     }
   });
 

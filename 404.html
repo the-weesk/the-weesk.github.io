@@ -4,12 +4,12 @@
 <head>
     <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
     
-    <title>Weesk ~ Home</title>
-    <link rel="icon" type="image/svg+xml" href="../../assets/weesk-wlb.svg">
-    <link rel="icon" type="image/png" sizes="512x512" href="../../assets/weesk-wlb.png">
+    <title>Weesk ▸ Home</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/weesk-wlb.svg">
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/weesk-wlb.png">
     
-    <link rel="stylesheet" href="../../assets/dsn/base.css">
-    <link rel="stylesheet" href="../../assets/dsn/nficons.css">
+    <link rel="stylesheet" href="/assets/dsn/base.css">
+    <link rel="stylesheet" href="/assets/dsn/nficons.css">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,12 +17,13 @@
 </head>
 <body>
     <section class="header">
-        <h1 class="title" data-link="%home"><img src="../../assets/weesk-wlb.png"> Weesk</h1>
+        <h1 class="title" data-link="{en/index.html}%home"><img src="/assets/weesk-wlb.png"> Weesk</h1>
         <nav>
             <ul>
-            <li><a>Home</a></li>
-            <li><a>Download</a></li>
-            <li><a>Links</a></li>
+            <li><a data-link="{en/index.html}%home">Home</a></li>
+            <li><a data-link="{en/index.html}%home">Download</a></li>
+            <li><a data-link="{en/index.html}%home">Links</a></li>
+            <li><a data-link="{en/index.html}%home">Documentation</a></li>
             </ul>
         </nav>
     </section>
@@ -48,8 +49,8 @@
         <section>
             <h2>Ad</h2>
             <p>hgfabs</p>
-            <div class="chunkBlock">
-                <span class="badge"><i class="nf nf-cod-question"></i> hehe</span> <button>h</button>
+            <div class="code" data-lang="weesk" data-file="some.wsk">
+                <div class="content"><code>0 1 -1 new true false .. void null as func("s") // hi</code></div>
             </div>
         </section>
     </div>
@@ -82,7 +83,9 @@
         </div>
     </footer>
 
-    <script src="../../assets/src/btns.js"></script>
-    <script src="../../assets/src/nav.js"></script>
+    <script src="/assets/src/btns.js"></script>
+    <script src="/assets/src/nav.js"></script>
+    <script src="/assets/src/highlight.js"></script>
+    <script src="/assets/src/code.js"></script>
 </body>
 </html>

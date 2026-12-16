@@ -66,9 +66,11 @@
   --hc-num: #bfe07b;
   --hc-str: #fff064;
   --hc-bool: #ffb74b;
-  --hc-const: #6cb8ff;
+  --hc-const: #93cbff;
   --hc-func: #d68fff;
   --hc-op: #ff69b4;
+
+  --accessibility-select: #ffb74b;
   
   --sl-text: #000000;
   --sl-back: #afeeee;
@@ -106,6 +108,19 @@ body {
   font-family: var(--ff-icon), var(--ff-base), monospace;
   background: var(--bg-base);
   color: var(--fg-base);
+}
+
+ul {
+  gap: var(--pd-pad);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+ul li {
+  padding-left: var(--pd-gap);
+}
+ul ul li {
+  padding-left: var(--pd-pad);
 }
 
 body:last-of-type(section) {
@@ -188,8 +203,11 @@ section.header > .title {
   margin: 0;
   font-size: 1.5rem;
   line-height: 1;
+  width: max-content;
 }
-
+section.header > nav > ul > li {
+  padding-left: 0;
+}
 section.header > nav > ul > li > a {
   color: var(--fg-weak);
 }
@@ -202,6 +220,7 @@ h2 {
 }
 h6 {
   display: block;
+  font-size: var(--fs-base);
   text-align: center;
   text-transform: uppercase;
 }
@@ -508,10 +527,128 @@ button.anim, a.btn.anim { animation: click 0.5s ease-in-out; }
   }
 }
 
+/* ---------- TABLE (GRID) ---------- */
+table {
+  display: grid;
+  width: 100%;
+  margin: var(--pd-gap) 0;
+  background: var(--bg-inner);
+  border: 1px solid var(--bc-notable);
+  border-radius: var(--rd-half);
+  overflow: hidden;
+  font-family: var(--ff-base), monospace;
+  font-size: 0.92rem;
+  line-height: 1.35;
+  color: var(--fg-base);
+
+  /* все колонки одинаковой ширины */
+  grid-auto-flow: row;
+}
+
+/* thead и tbody — тоже grid-контейнеры, чтобы строки выстраивались в колонки */
+thead,
+tbody {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 1), minmax(0, 1fr));
+}
+
+tr {
+  display: contents; /* строки не создают свои боксы — ячейки идут прямо в grid */
+}
+
+th,
+td {
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--bc-notable);
+  border-right: 1px solid var(--bc-notable);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+th {
+  background: var(--bg-elem);
+  font-weight: 600;
+  color: var(--fg-title);
+  border-bottom-color: var(--bc-title);
+}
+
+/* убираем лишние правые границы у последней колонки */
+th:last-child,
+td:last-child {
+  border-right: none;
+}
+
+/* убираем нижнюю границу у последней строки tbody */
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:hover td {
+  background: var(--bg-elem-opcty);
+}
+
+td code {
+  padding: 0.1em 0.35em;
+  background: var(--bg-elem);
+  border: 1px solid var(--bc-notable);
+  border-radius: 6px;
+  font-family: var(--ff-code), monospace;
+  font-size: 0.85em;
+  color: var(--fg-base);
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: var(--rd-half);
+}
+.table-wrap > table {
+  margin: 0;
+}
+
 @media (hover: hover) {
   section.header > nav > ul > li:hover { color: var(--fg-accent-hover); }
   section.header > nav > ul > li > a:hover, a:hover { color: var(--fg-accent-hover); }
 }
+
+.page .welcome,
+body > .welcome {
+  flex: 1 0 auto;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  background: var(--bg-elem-opcty);
+  backdrop-filter: blur(var(--ft-backdrop-size));
+  -webkit-backdrop-filter: blur(var(--ft-backdrop-size));
+}
+.page .welcome hr,
+body > .welcome hr { width: 50%; border-color: var(--bc-weak); }
+body.is-welcome {
+  position: relative;
+  z-index: 0;
+}
+body.is-welcome::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url('../icons/weesk-wlb.svg');
+  background-size: 80% auto;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.15;
+  z-index: -1;
+  pointer-events: none;
+}
+.page {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+  min-height: 0;
+}
+.welcome h1 { font-size: var(--fs-great); }
 
 .oops { align-items: center; }
 .oops h1 { font-size: var(--fs-great); }
@@ -520,4 +657,11 @@ button.anim, a.btn.anim { animation: click 0.5s ease-in-out; }
 .oops img {
   width: 1em;
   vertical-align: middle;
+}
+
+a:focus { text-decoration: none; }
+a:focus-visible {
+  outline: none;
+  text-decoration: underline;
+  text-decoration-color: var(--accessibility-select);
 }

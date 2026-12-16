@@ -1,5 +1,6 @@
 (function() {
   const STORAGE_KEY = 'current_page';
+  const HI_KEY = 'already-been-here';
   const DEFAULT_PAGE = null;
 
   // ---------- Парсинг data-link ----------
@@ -73,22 +74,27 @@
     }
   }
 
+  function clearTargetFromUrl() {
+    const url = new URL(window.location.href);
+    if (!url.searchParams.has('target')) return;
+    url.searchParams.delete('target');
+    history.replaceState(history.state, '', url);
+  }
+
   // ---------- 404 (создаётся один раз) ----------
   let oopsEl = null;
 
   function getOops() {
     if (oopsEl && document.body.contains(oopsEl)) return oopsEl;
 
-    // если уже есть в HTML — берём его
     oopsEl = document.querySelector('section.oops');
     if (oopsEl) return oopsEl;
 
-    // иначе создаём один раз
     oopsEl = document.createElement('section');
     oopsEl.className = 'oops';
     oopsEl.style.display = 'none';
     oopsEl.innerHTML = `
-      <h1><img src="/assets/icons/oops.svg" alt=""> 404</h1>
+      <h1><img src="../assets/icons/oops.svg" alt=""> 404</h1>
       <hr>
       <p>The requested page does not exist, or it has been moved to another address.</p>
       <p class="mut">ERROR::SAD_CHERRY::PAGE_NOT_FOUND</p>
@@ -110,6 +116,7 @@
     const oops = getOops();
     oops.style.display = '';
     document.title = 'Weesk ▸ 404';
+    document.body.classList.remove('is-welcome');
   }
 
   function hideOops() {
@@ -126,7 +133,6 @@
 
     const pageEl = document.getElementById(pageId);
     if (!pageEl) {
-      // НЕ трогаем URL — просто показываем 404
       showOops();
       return false;
     }
@@ -141,9 +147,13 @@
     updateUrl(pageId, target, mode);
 
     document.title = `Weesk ▸ ${pageId.charAt(0).toUpperCase() + pageId.slice(1).replace(/\./g, ' ')}`;
+    document.body.classList.toggle('is-welcome', pageId === 'home');
 
     if (target) {
-      requestAnimationFrame(() => scrollToTarget(pageId, target));
+      requestAnimationFrame(() => {
+        scrollToTarget(pageId, target);
+        clearTargetFromUrl();
+      });
     }
     return true;
   }
@@ -178,9 +188,30 @@
     }
   }
 
+  // ---------- Приветствие (hi-msg) + флаг захода ----------
+  function initHiMessage() {
+    const beenHere = localStorage.getItem(HI_KEY) === 'true';
+
+    // Если пользователь ещё не был на сайте — ставим флаг (на любой странице)
+    if (!beenHere) {
+      localStorage.setItem(HI_KEY, 'true');
+    }
+
+    const el = document.getElementById('hi-msg');
+    if (!el) return;
+
+    if (beenHere) {
+      el.textContent = 'Hello! What are your plans for today?';
+    } else {
+      el.innerHTML = 'Hi! Is this your first time here? Take a look here: <a data-link="%faq">FAQ</a>.';
+    }
+  }
+
   // ---------- Инициализация ----------
   function initFromUrl() {
     hydrateHrefs();
+    initHiMessage();
+
     const params = new URLSearchParams(window.location.search);
     const urlPath = params.get('path');
     const urlTarget = params.get('target');

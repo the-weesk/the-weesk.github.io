@@ -1,0 +1,130 @@
+/* ---------- SEARCH-PAGE ---------- */
+.search-page-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: min(560px, 90%);
+  margin-top: var(--pd-gap);
+}
+
+.search-page-wrap input#search-page {
+  flex: 1 1 auto;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 0.45rem 0.75rem;
+  padding-right: 4.5rem; /* место под 2 кнопки */
+  background: var(--bg-inner);
+  color: var(--fg-base);
+  border: 1px solid var(--bc-notable);
+  border-radius: var(--rd-half);
+  font-family: var(--ff-base), monospace;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.search-page-wrap input#search-page::placeholder {
+  color: var(--fg-weak);
+}
+.search-page-wrap input#search-page:focus {
+  border-color: var(--bc-title);
+  box-shadow: 0 0 0 2px var(--bc-title-hover);
+}
+
+.search-page-actions {
+  position: absolute;
+  right: 0.35rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.search-page-actions button {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.9em;
+  height: 1.9em;
+  padding: 0;
+  background: transparent;
+  color: var(--fg-title);
+  border: 1px solid var(--bc-title);
+  border-radius: var(--rd-half);
+  font-size: 0.95rem;
+  line-height: 1;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.search-page-actions button:hover {
+  background: var(--bg-elem-opcty);
+  border-color: var(--bc-title-hover);
+  color: var(--fg-title-hover);
+}
+
+/* ---------- DROPDOWN ---------- */
+.search-page-dropdown {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 0.35rem);
+  z-index: 40;
+  display: none;
+  max-height: 280px;
+  overflow-y: auto;
+  background: var(--bg-elem);
+  border: 1px solid var(--bc-notable);
+  border-radius: var(--rd-half);
+  box-shadow: 0 6px 18px var(--sd-base);
+}
+.search-page-dropdown.is-open {
+  display: block;
+}
+
+.search-page-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0.45rem 0.75rem;
+  color: var(--fg-base);
+  text-decoration: none;
+  border-bottom: 1px solid var(--bc-notable);
+  transition: background-color 0.12s ease;
+}
+.search-page-item:last-child {
+  border-bottom: none;
+}
+.search-page-item:hover {
+  background: var(--bg-inner);
+  color: var(--fg-title-hover);
+}
+.search-page-item .sp-title {
+  font-size: 0.92rem;
+  color: var(--fg-title);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.search-page-item .sp-sub {
+  font-size: 0.75rem;
+  color: var(--fg-weak);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.search-page-empty {
+  padding: 0.6rem 0.75rem;
+  color: var(--fg-weak);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+a.search-page-item:focus { outline: none; }
+a.search-page-item:focus-visible,
+.search-page-actions button:focus-visible {
+  outline: 1px solid var(--accessibility-select);
+  outline-offset: -2px;
+  text-decoration: none;
+}

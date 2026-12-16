@@ -9,26 +9,37 @@
     <link rel="icon" type="image/png" sizes="512x512" href="/assets/weesk-wlb.png">
     
     <link rel="stylesheet" href="/assets/dsn/base.css">
+    <link rel="stylesheet" href="/assets/dsn/search.css">
     <link rel="stylesheet" href="/assets/dsn/nficons.css">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cutive+Mono&family=Fira+Mono:wght@400;500;700&family=Saira:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Mono:wght@400;500;700&family=Saira:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 </head>
 <body>
     <section class="header">
-        <h1 class="title" data-link="%home"><img src="/assets/icons/weesk-wlb.png"> Weesk</h1>
+        <h1 class="title" data-link="{/en/index.html}%home"><img src="/assets/icons/weesk-wlb.png"> Weesk</h1>
         <nav>
             <ul>
-            <li><a>Home</a></li>
-            <li><a>Download</a></li>
-            <li><a>Links</a></li>
-            <li><a>Documentation</a></li>
+            <li><a data-link="{/en/index.html}%home">Home</a></li>
+            <li><a data-link="{/en/index.html}%faq">FAQ</a></li>
+            <li><a data-link="{/en/install/index.html}%download">Download</a></li>
+            <li><a data-link="{/en/index.html}%links">Links</a></li>
+            <li><a data-link="{/en/docs/index.html}%docs">Documentation</a></li>
             </ul>
         </nav>
     </section>
 
     <div class="page" id="home">
+        <section class="welcome">
+            <h1>Weesk</h1>
+            <p id="hi-msg">Hello! What are your plans for today?</p>
+            <hr>
+            <input id="search-page" placeholder="Search page on this website...">
+        </section>
+    </div>
+
+    <div class="page" id="faq">
         <section>
             <h2>What is Weesk?</h2>
             <p class="tab">Weesk is a high-level, natively compiled programming language featuring static typing and a compile-time GC (Garbage Collector). It is a fork of the Skorpion programming language and retains Skorpion's syntax and traditions while introducing new features — most notably, true object-oriented programming (OOP).</p>
@@ -51,6 +62,36 @@
             <p>hgfabs</p>
             <div class="code" data-lang="weesk" data-file="some.wsk">
                 <div class="content"><code>0 1 -1 new true false .. void null as func("s") // hi</code></div>
+            </div>
+        </section>
+    </div>
+
+    <div class="page" id="links">
+        <section>
+            <h2>Links</h2>
+            <div class="table-wrap">
+                <table style="--cols: 2">
+                    <thead>
+                    <tr>
+                        <th>Service</th>
+                        <th>Link</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td><i class="nf nf-fa-discord"></i> Discord Comunity</td>
+                        <td><a href="dsa">https://dsc.gg</a></td>
+                    </tr>
+                    <tr>
+                        <td><i class="nf nf-cod-github"></i> Weesk on GitHub</td>
+                        <td><a target="_blank" href="https://github.com/the-weesk/weesk">https://github.com/the-weesk/weesk</a></td>
+                    </tr>
+                    <tr>
+                        <td><i class="nf nf-cod-github"></i> Organization on GitHub</td>
+                        <td><a target="_blank" href="https://github.com/the-weesk/">https://github.com/the-weesk/</a></td>
+                    </tr>
+                    </tbody>
+                </table>
             </div>
         </section>
     </div>
@@ -83,6 +124,7 @@
         </div>
     </footer>
 
+    <script src="/assets/src/search-for-page.js"></script>
     <script src="/assets/src/btns.js"></script>
     <script src="/assets/src/nav.js"></script>
     <script src="/assets/src/highlight.js"></script>
